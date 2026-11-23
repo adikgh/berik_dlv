@@ -41,7 +41,10 @@
 		return [(float)$it['point']['lon'], (float)$it['point']['lat'], (string)@$it['id']];
 	}
 
-	$key = is_file(__DIR__.'/../config/map_key.php') ? (string)(include __DIR__.'/../config/map_key.php') : '';
+	// 2GIS кілті базада (sys_setting.map_2gis_key, dev ▸ Кілттер); жоқ болса ескі config/map_key.php
+	require_once __DIR__.'/../config/sys_set.php';
+	$key = (string)sys_set('map_2gis_key');
+	if ($key === '' && is_file(__DIR__.'/../config/map_key.php')) $key = (string)(include __DIR__.'/../config/map_key.php');
 	$city_name = fun::city($city)['name'];
 	$ret = fun::route_return($user_right); // соңында базаға қайту (аккаунттағы баптау)
 	$app = fun::map_app($user_right);      // 2gis / yandex
