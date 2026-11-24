@@ -66,12 +66,12 @@
 		exit;
 	}
 
-	// 2GIS: lon,lat;id
-	$z = function ($g) { return $g[0].','.$g[1].($g[2] !== '' ? ';'.$g[2] : ''); };
+	// 2GIS: тек lon,lat. Геокодердің id-ін (көше/аудан/үйдің ішкі id-і) қоспаймыз: қате түрдегі id болса 2GIS маршрутты сызбай қояды.
+	$z = function ($g) { return round($g[0], 6).','.round($g[1], 6); };
 	$from = $g_from ? $z($g_from) : ''; // бос — курьердің тұрған жері
 	$pts = [];
 	foreach ($g_pts as $g) if ($g) $pts[] = $z($g);
 	if ($ret && $from !== '') $pts[] = $from;
 
-	header('location: https://2gis.kz/'.rawurlencode($city).'/directions/points/'.rawurlencode($from.'|'.implode('|', $pts)));
+	header('location: https://2gis.kz/'.rawurlencode($city ?: 'shymkent').'/directions/points/'.$from.'|'.implode('|', $pts));
 	exit;
