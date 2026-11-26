@@ -1,6 +1,5 @@
 <? include "../config/core.php";
 
-   if ($dist) { require __DIR__.'/get_dist.php'; exit; } // Раздача әрекеттері
 
    // Тек курьер (6). Әр әрекет тапсырыстың сол курьерге тиесілі екенін тексереді (сourier_id = $user_id)
    if (!$user_id || (int)@$user_right['positions_id'] !== 6) exit('none');

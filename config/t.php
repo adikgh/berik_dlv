@@ -2,7 +2,7 @@
 
 // Тіл жүйесі кассадағыдай (pos.berik.c/config/t.php): `site_word` кестесі — name (кілт), lang (kz/en/uz/ky/ru), txt (мәтін).
 // Кодта: t::w('English key', 'Қазақша'). Аударма базада болмаса — config/words.php-дан, ол да болмаса — қазақшасы.
-// Курьер (dlv) мен Раздача (dist) бір код, сөздері де ортақ.
+// Курьер (dlv) сайты. Раздача 2026-11-26-дан админ сайтында (adm.berik.c).
 class t {
 
 	public static $lang = 'kz';   // интерфейс тілі (core.php қояды)

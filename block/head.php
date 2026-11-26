@@ -1,4 +1,4 @@
-<? $menu = mysqli_fetch_array(db::query("select * from `site_menu` where name = '$menu_name' and type = '".($dist ? 'admin' : 'delivery')."'")); ?>
+<? $menu = mysqli_fetch_array(db::query("select * from `site_menu` where name = '$menu_name' and type = 'delivery'")); ?>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

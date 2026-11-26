@@ -73,12 +73,10 @@
 
 
 		// user
-		// Asset сілтемесі + ?v=файл уақыты. Раздачада assets/dist/ ішінде өз нұсқасы болса, сол беріледі.
+		// Asset сілтемесі + ?v=файл уақыты
 		// $asset_shared = true болса (кіру беті) екі сайтқа да ортақ нұсқа.
 		public static function asset($p) {
-			global $dist, $asset_shared;
 			$root = __DIR__.'/../assets/';
-			if ($dist && empty($asset_shared) && is_file($root.'dist/'.$p)) $p = 'dist/'.$p;
 			return '/assets/'.$p.'?v='.@filemtime($root.$p);
 		}
 

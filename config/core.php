@@ -60,9 +60,8 @@
    $user_id = @$user['id'];
    $user_right = fun::user_staffw($user_id);
 
-   // Раздача хостына тек 1,2,3 (басшылық) және 8 (Раздача), Доставка хостына тек 6 (курьер) кіреді.
-   // Басқа лауазымның cookie-сі жарамайды.
-   $site_pos = $dist ? [1, 2, 3, 8] : [6];
+   // Тек 6 (курьер) кіреді, басқа лауазымның cookie-сі жарамайды. Раздача — админ сайтында (adm config/dist.php).
+   $site_pos = [6];
    if ($user_id && (!$user_right || !in_array((int)$user_right['positions_id'], $site_pos, true))) {
       $core->user_unset();
       $user = []; $user_id = null; $user_right = 0;
@@ -71,7 +70,7 @@
 
 
    // setting
-   $site = mysqli_fetch_array(db::query("select * from `site` where id = '".($dist ? 1 : 4)."'"));
+   $site = mysqli_fetch_array(db::query("select * from `site` where id = '4'"));
    $ver = 3.004;
 
    // 
@@ -125,8 +124,8 @@
    }
    $company_d = mysqli_fetch_array(db::query("select * from `company` where id = '$company'"));
 
-   // тариф: модульдер, лимиттер, жазылым мерзімі (config/plan.php). Раздача хосты — dst модулі. Әзірге тек ескерту жолағы.
-   if (!defined('PLAN_SITE')) define('PLAN_SITE', $dist ? 'dst' : 'dlv');
+   // тариф: модульдер, лимиттер, жазылым мерзімі (config/plan.php). Әзірге тек ескерту жолағы.
+   if (!defined('PLAN_SITE')) define('PLAN_SITE', 'dlv');
    require_once __DIR__.'/plan.php';
    plan::load($company);
 

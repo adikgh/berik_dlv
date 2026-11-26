@@ -1,5 +1,4 @@
 <? include "../config/core.php";
-	if ($dist) { require __DIR__.'/dist.php'; exit; } // Раздача аккаунты
 
 	// Қолданушыны тексеру
 	if (!$user_id) { header('location: /'); exit; }
@@ -44,30 +43,7 @@
 						<div class="menu_cih"><?=t::w('Change password', 'Құпиясөзді өзгерту')?></div>
 					</div>
 
-					<? if ($super == 3 || $user_right['positions_id'] == 2 || $user_right['positions_id'] == 1): ?>
-						<a class="up_li" href="/users/">
-							<div class="menu_cin"><i class="fal fa-users"></i></div>
-							<div class="menu_cih"><?=t::w('Couriers', 'Курьерлер')?></div>
-						</a>
-					<? else: ?>
-						<!-- <a class="up_li" href="/users/">
-							<div class="menu_cin"><i class="fal fa-history"></i></div>
-							<div class="menu_cih">Тарих</div>
-						</a> -->
-					<? endif ?>
-					<? if ($user_right['super_v'] == 1): ?>
-						<? if ($super == 6): ?>
-							<div class="up_li on_superv6" data-id="<?=$user_right['id']?>" href="/users/">
-								<div class="menu_cin"><i class="fal fa-plus"></i></div>
-								<div class="menu_cih"><?=t::w('Become admin', 'Админ болу')?></div>
-							</div>
-						<? else: ?>
-							<div class="up_li on_superv3" data-id="<?=$user_right['id']?>" href="/users/">
-								<div class="menu_cin"><i class="fal fa-plus"></i></div>
-								<div class="menu_cih"><?=t::w('Become courier', 'Курьер болу')?></div>
-							</div>
-						<? endif ?>
-					<? endif ?>
+					<? // Курьерлер тізімі мен «Админ болу» — Раздачада еді, енді админ сайтында (adm /orders/dist/, /team/) ?>
 
 				</div>
 
