@@ -129,6 +129,20 @@
    require_once __DIR__.'/plan.php';
    plan::load($company);
 
+   // бизнес түрі (config/biz_types.php): жеткізу өшірулі түрде (Экспресс, Фудкорт) курьер сайты ашылмайды. Түрі таңдалмаса бұрынғыдай
+   require_once __DIR__.'/biz_types.php';
+   bt::load($company);
+   if (!empty($user_id) && $company && !bt_has('delivery') && basename((string)@$_SERVER['SCRIPT_NAME']) != 'exit.php') {
+      if (!empty($_POST) || basename((string)@$_SERVER['SCRIPT_NAME']) == 'get.php') { http_response_code(403); exit('none'); }
+      http_response_code(403);
+      exit('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.htmlspecialchars(bt::w('bt:Off for type'), ENT_QUOTES).'</title></head>'
+         .'<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7f8f6;font-family:Nunito,system-ui,sans-serif;color:#1c1f1d">'
+         .'<div style="max-width:420px;margin:16px;padding:28px;background:#fff;border:1px solid #e6e8e4;border-radius:16px;text-align:center">'
+         .'<div style="font-size:18px;font-weight:700;margin-bottom:8px">'.htmlspecialchars(bt::w('bt:Off for type'), ENT_QUOTES).'</div>'
+         .'<div style="font-size:14px;color:#767c78;margin-bottom:18px">'.htmlspecialchars(bt::name(bt::$type).' · '.bt::w('bt:Change type'), ENT_QUOTES).'</div>'
+         .'<a href="/exit.php" style="color:#08794b;font-weight:600">'.htmlspecialchars(t::w('Sign out', 'Шығу'), ENT_QUOTES).'</a></div></body></html>');
+   }
+
    // branch
    $branch = 0; if (@$user_right['branch_id']) $branch = $user_right['branch_id'];
    // if (@$user_right['positions_id'] != 4) {
