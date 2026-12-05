@@ -71,7 +71,7 @@
 								<div class="uc_uil2" >
 									<div class="uc_uil2_top">
 										<? $item_url = '/orders/item.php?id='.(int)$buy_d['id']; ?>
-										<a class="uc_uil2_nmb" href="<?=$item_url?>"><?=$buy_d['number']?></a>
+										<a class="uc_uil2_nmb" href="<?=$item_url?>"><?=e(fun::onum($buy_d))?></a>
 										<a class="uc_uil2_date" href="<?=$item_url?>">
 											<?=fun::order_time($buy_d)?>
 										</a>
@@ -80,7 +80,7 @@
 										<? endif ?>
 										<? if ($buy_d['order_status'] == 3): // Жолда: Жеткіздім (4) / Отказ при получение (6) ?>
 											<div class="uc_uil2_chek">
-												<div class="btn on_check uc_chk_btn" data-id="<?=$buy_d['id']?>" data-num="<?=e($buy_d['number'])?>" data-rest="<?=(int)$rest_sum?>"><i class="far fa-check"></i><span><?=t::w('Delivered it', 'Тапсырдым')?></span></div>
+												<div class="btn on_check uc_chk_btn" data-id="<?=$buy_d['id']?>" data-num="<?=e(fun::onum($buy_d))?>" data-rest="<?=(int)$rest_sum?>"><i class="far fa-check"></i><span><?=t::w('Delivered it', 'Тапсырдым')?></span></div>
 											</div>
 										<? endif ?>
 									</div>

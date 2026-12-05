@@ -46,7 +46,7 @@
 			<div class="uc_uil2">
 
 				<div class="uc_uil2_top">
-					<div class="uc_uil2_nmb"><?=e($order['number'])?></div>
+					<div class="uc_uil2_nmb"><?=e(fun::onum($order))?></div>
 					<div class="uc_uil2_date">
 						<?=fun::order_time($order)?>
 					</div>
@@ -154,7 +154,7 @@
 					</div>
 				<? elseif ((int)$order['order_status'] == 3): ?>
 					<div class="uc_uil2_raz ord_acts">
-						<div class="btn on_check" data-id="<?=$id?>" data-num="<?=e($order['number'])?>" data-rest="<?=(int)$rest_sum?>"><i class="far fa-check"></i> <?=t::w('Order delivered', 'Тапсырылды')?></div>
+						<div class="btn on_check" data-id="<?=$id?>" data-num="<?=e(fun::onum($order))?>" data-rest="<?=(int)$rest_sum?>"><i class="far fa-check"></i> <?=t::w('Order delivered', 'Тапсырылды')?></div>
 						<div class="btn btn_cl on_refuse" data-id="<?=$id?>" data-kept="<?=$pre_sum?>"><i class="far fa-times"></i> <?=t::w('Refuse', 'Бас тарту')?></div>
 					</div>
 				<? endif ?>
