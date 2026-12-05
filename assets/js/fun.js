@@ -1,9 +1,20 @@
-function mess(e) {
-   $('.bl_mess').addClass('bl_mess_zak')
-   $('.bl_mess_sam').html(e)
-   setTimeout(function(){$('.bl_mess').removeClass('bl_mess_zak')},6000)
+// Хабарлама (toast) кассадағыдай: × жабады, 4 сек кейін өзі кетеді (2026-12-05)
+function mess(e, type) {
+   var txt = $('<div>').html(e).text()
+   if (!type) type = /сәтті|cәтті|сақтал|көшірілді|успешно/i.test(txt) ? 'ok' : (/қате|ошибка|error|байланыс/i.test(txt) ? 'err' : 'warn')
+   var ico = { ok: 'fa-check-circle', err: 'fa-times-circle', warn: 'fa-exclamation-triangle' }[type]
+   var box = $('.tst_box'); if (!box.length) box = $('<div class="tst_box"></div>').appendTo('body')
+   box.find('.tst').filter(function(){ return $(this).data('t') === txt }).remove() // бірдей хабар қайталанбайды
+   var t = $('<div class="tst tst_' + type + '"><i class="far ' + ico + ' tst_i"></i><div class="tst_t"></div><div class="tst_x"><i class="far fa-times"></i></div><span class="tst_bar"></span></div>')
+   t.data('t', txt).find('.tst_t').html(e)
+   box.append(t); if (box.children().length > 3) box.children().first().remove()
+   var left = 4000, start = Date.now(), timer
+   function go(){ start = Date.now(); t.removeClass('tst_pause'); timer = setTimeout(close, left) }
+   function close(){ clearTimeout(timer); t.addClass('tst_out'); setTimeout(function(){ t.remove() }, 250) }
+   t.on('mouseenter', function(){ clearTimeout(timer); left -= Date.now() - start; t.addClass('tst_pause') }).on('mouseleave', go)
+   t.on('click', '.tst_x', close)
+   requestAnimationFrame(function(){ t.addClass('tst_in') }); go()
 }
-$('.bl_mess').on('click',function(){$(this).removeClass('bl_mess_zak')})
 
 
 
