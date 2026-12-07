@@ -131,7 +131,7 @@
 
    // бизнес түрі (config/biz_types.php): жеткізу өшірулі түрде (Экспресс, Фудкорт) курьер сайты ашылмайды. Түрі таңдалмаса бұрынғыдай
    require_once __DIR__.'/biz_types.php';
-   bt::load($company);
+   bt::load($company, (int)@$user_right['branch_id']); // 2026-12-07: точкасы бекітулі адам — точканың түрі
    if (!empty($user_id) && $company && !bt_has('delivery') && basename((string)@$_SERVER['SCRIPT_NAME']) != 'exit.php') {
       if (!empty($_POST) || basename((string)@$_SERVER['SCRIPT_NAME']) == 'get.php') { http_response_code(403); exit('none'); }
       http_response_code(403);
