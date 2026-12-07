@@ -124,10 +124,11 @@
    }
    $company_d = mysqli_fetch_array(db::query("select * from `company` where id = '$company'"));
 
-   // тариф: модульдер, лимиттер, жазылым мерзімі (config/plan.php). Әзірге тек ескерту жолағы.
+   // тариф: модульдер, лимиттер, жазылым мерзімі (config/plan.php). Жолақ, ал жабу қосулы болса — жабу.
    if (!defined('PLAN_SITE')) define('PLAN_SITE', 'dlv');
    require_once __DIR__.'/plan.php';
    plan::load($company);
+   if (!empty($user_id) && $company) plan::gate(); // төлемесе / модуль жоқ болса жабылады (dev ▸ Тарифтер ▸ «Төлемесе жабу» қосулы болса ғана)
 
    // бизнес түрі (config/biz_types.php): жеткізу өшірулі түрде (Экспресс, Фудкорт) курьер сайты ашылмайды. Түрі таңдалмаса бұрынғыдай
    require_once __DIR__.'/biz_types.php';
