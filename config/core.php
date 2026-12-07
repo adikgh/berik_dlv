@@ -117,8 +117,8 @@
       // компания id емес, code арқылы: ?company=n990 (базада #n990)
       if (isset($_GET['company'])) {
          $gc = '#'.preg_replace('/[^a-z0-9]/', '', strtolower((string)$_GET['company']));
-         $gr = mysqli_fetch_assoc(db::query("select id from company where lower(code) = '$gc' limit 1"));
-         if ($gr) $_SESSION['company'] = (int)$gr['id'];
+         $gr = mysqli_fetch_assoc(db::query("select * from company where lower(code) = '$gc' limit 1"));
+         if ($gr) $_SESSION['company'] = (int)@$gr['merged_into'] ?: (int)$gr['id']; // біріктірілген → негізгі компания
       }
       if (isset($_SESSION['company'])) $company = $_SESSION['company'];
    }
