@@ -5,7 +5,7 @@
 	if ($user['password'] == '123456') { header('location: /pass.php'); exit; }
 
 
-	$company_d = mysqli_fetch_assoc(db::query("SELECT * FROM company WHERE `id` = '$company'"));
+	$company_d = mysqli_fetch_assoc(db::query("SELECT * FROM company WHERE `id` = '$company'")); $bdp = [];
 
 	$city = $company_d['city'];
 	fun::$company_ya = trim((string)@$company_d['ya_city']); // Яндекс беті (company.ya_city)
@@ -176,7 +176,8 @@
 							<? 
 								$allorder['number'] = $allorder['number'] + 1;
 								if ($buy_d['order_status'] != 5 && $buy_d['order_status'] != 6) {
-									$pay_delivery = $buy_d['pay_delivery'] + $company_d['delivery_price'];
+									$bdp_k = (int)@$buy_d['branch_id']; if (!isset($bdp[$bdp_k])) $bdp[$bdp_k] = class_exists('bt') ? (int)bt::ot($company, $bdp_k, $company_d)['delivery_price'] : (int)$company_d['delivery_price']; // 2+ точка: точканың жеткізу бағасы
+									$pay_delivery = $buy_d['pay_delivery'] + $bdp[$bdp_k];
 
 									$allorder['pay_qr'] = $allorder['pay_qr'] + $pre_sum;
 									$allorder['pay_delivery'] = $allorder['pay_delivery'] + $pay_delivery;
