@@ -9,8 +9,8 @@
 		// Кесте мен бағандар бар ма (жоқ болса функция көрінбейді)
 		public static function on() {
 			if (self::$ok === null) {
-				self::$ok = @mysqli_num_rows(db::query("SHOW TABLES LIKE 'company_promo'")) > 0
-					&& @mysqli_num_rows(db::query("SHOW COLUMNS FROM `retail_orders` LIKE 'promo_discount'")) > 0;
+				self::$ok = @mysqli_num_rows(sch::q("SHOW TABLES LIKE 'company_promo'")) > 0
+					&& @mysqli_num_rows(sch::q("SHOW COLUMNS FROM `retail_orders` LIKE 'promo_discount'")) > 0;
 			}
 			return self::$ok;
 		}
@@ -38,7 +38,7 @@
 				'promo_discount' => "int(11) NOT NULL DEFAULT 0",
 			];
 			foreach ($cols as $c => $def) {
-				if (!mysqli_num_rows(db::query("SHOW COLUMNS FROM `retail_orders` LIKE '$c'"))) db::query("ALTER TABLE `retail_orders` ADD `$c` $def");
+				if (!mysqli_num_rows(sch::q("SHOW COLUMNS FROM `retail_orders` LIKE '$c'"))) db::query("ALTER TABLE `retail_orders` ADD `$c` $def");
 			}
 			self::$ok = null;
 			return self::on();
