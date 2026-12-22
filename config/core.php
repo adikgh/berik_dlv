@@ -145,6 +145,12 @@
          .'<a href="/exit.php" style="color:#08794b;font-weight:600">'.htmlspecialchars(t::w('Sign out', 'Шығу'), ENT_QUOTES).'</a></div></body></html>');
    }
 
+   // «Тек программа арқылы» қосулы компания (adm ▸ Компания баптаулары): курьер Berik POS программасымен істейді
+   if (!empty($user_id) && basename((string)@$_SERVER['SCRIPT_NAME']) != 'exit.php') {
+      require_once __DIR__.'/app_only.php';
+      if (app_only_on($company) && !app_only_skip()) app_only_page($ui_lang == 'ru');
+   }
+
    // branch
    $branch = 0; if (@$user_right['branch_id']) $branch = $user_right['branch_id'];
    // if (@$user_right['positions_id'] != 4) {
